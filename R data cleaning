@@ -1,0 +1,33 @@
+R Code for Monday Summary Report 
+NOTE: adjust column headings in excel first! 
+Reading in: 
+Week28 <- read_excel('S:/infect/Flu/COVID/TxS2 ILI Data Pulls-Mondays/TxS2_ILI_Week2128.xlsx')
+Install.package (“tidyverse”)
+Install.package (“writexl”)
+Getting just the percentage columns: 
+Library(“tidyverse”)
+ILI_ALL <- ILIData %>% select(-contains(‘Count’)) 
+Exporting: library (“writexlsx”) 
+writexl::write_xlsx(ILI_ALL, 'S:/infect/Flu/COVID/TxS2 ILI Data Pulls-Mondays\\ TxS2_ILI_Week2134.xlsx')
+Variant Special Project Code 
+Cases<- readxl::read_xlsx('C:/Users/ctcmeek920/Desktop/Sequencing Coverage\\Texas COVID-19 Case Count Data by County.xlsx')
+To select by collection date: 
+CDC1 <- CDC %>% filter(CDC$collection_date >= '2021-01-01')
+Counts number of sequences per county: 
+CDC1$SeqCount <- count(CDC1,Vars= 'County')
+CDC <- read_excel('C:/Users/ctcmeek920/Desktop/Sequencing Coverage/CDC NGS Texas Cumulative File.xlsx')
+NEDDS <- read_excel('C:/Users/ctcmeek920/Desktop/Sequencing Coverage/NEDSS ReportOutput_PCR Tests since 1-1-21.xlsx')
+CDC1 <- CDC %>% filter(CDC$collection_date >= '2021-01-01')
+CDCFinal <-  count(CDC1, Vars= County)
+NEDDS_ALL <- count(NEDDS,Vars= PAT_ADDRESS_COUNTY)
+colnames(NEDDS_ALL)<- c("County","Tests Performed")
+read
+colnames(CDCFinal)<- c("County","Tests Sequenced")
+Cases1 <- Cases %>% select(`County Name`,'Cases 07-26-2021')
+
+making counties uppercase: 
+Cases1$`County`<- toupper(Cases1$`County`)
+
+Merging steps:
+Intermediate <- merge(NEDDS_ALL,NEDDS_POS,id= County, all= TRUE)
+seqCoverage <- merge(Intermediate,CDCFinal,id= County, all= TRUE)
