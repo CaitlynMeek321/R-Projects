@@ -1,0 +1,49 @@
+Install packages and access libraries 
+install.packages("readxl")
+install.packages("dplyr")
+install.packages("ggplot2")
+
+library(readxl)
+library(dplyr)
+library(ggplot2)
+
+Set working directory and read in data
+setwd("/Users/caitlynnreeves/Desktop/")
+ 
+survey<- read_excel("CX Business Consultant_CaseInterview_SampleData.xlsx")
+
+Recode character variables to numeric 
+survey2 <- transform(survey,`LobbySatisfaction (1-5)` = as.numeric(`LobbySatisfaction (1-5)` )
+sapply(survey2,class)
+
+survey3 <- transform(survey2,BagClaimSatisfaction..1.5. = as.numeric(BagClaimSatisfaction..1.5. ))
+sapply(survey3,class)
+
+Make avg score variable
+survey3 <- mutate(survey3,AtNPS= mean(tNPS..0.10.))
+survey3 <- mutate(survey3,Alobby= mean(LobbySatisfaction..1.5.,na.rm = TRUE))
+survey3 <- mutate(survey3,ATSA= mean(TSA_Satisfaction..1.5.,na.rm = TRUE))
+survey3 <- mutate(survey3,Agate= mean(GateAreaSatisfaction..1.5.,na.rm = TRUE))
+ survey3 <- mutate(survey3,Aboard= mean(BoardingSatisfaction..1.5.,na.rm = TRUE))
+ survey3 <- mutate(survey3,Aflight= mean(InflightSatisfaction..1.5.,na.rm = TRUE))
+ survey3 <- mutate(survey3,Adeplane= mean(DeplaneSatisfaction..1.5.,na.rm = TRUE))
+ survey3 <- mutate(survey3,Abag= mean(BagClaimSatisfaction..1.5.,na.rm = TRUE))
+
+Recode tNPS results to be binary. 1= less than satisfied  0= completely satisfied 
+survey$`tNPS (0-10)`<- ifelse(survey$`tNPS (0-10)`==10, 0, ifelse(survey$`tNPS (0-10)`<10, 1, NA))
+
+
+
+
+
+
+
+
+barplot(means[order(means,decreasing=T)], main = "Average Survey Scores", xlab = "Survey Question", ylab = "Avg Score 1-5",names.arg = c("Lobby","TSA","Gate","Boarding","Inflight","Deplane","Bag Claim"), las= 2,cex.names= 1, col = "darkblue" )
+
+
+graph <- ggplot(data=ODI, aes(x= Ques, y= means, fill= Ques)) + geom_bar(stat = "identity") + theme(axis.text.x = element_text(angle = 90, size = 10))
+
+graph <- ggplot(data=ODI, aes(x= reorder(Ques,-means), y= means, fill= Ques)) + geom_bar(stat = "identity") + scale_fill_manual(values= c("#E51D23","#3453C4","#3453C4","#3453C4","#3453C4","#3453C4","#3453C4"))+ theme(axis.text.x = element_text(angle = 90, size = 10)
+
+graph + ggtitle("Average Survey Question Scores") + xlab("Survey Question") + ylab("Avg Score (1-5)") + theme(legend.position = "none",plot.title = element_text(hjust=0.5))
